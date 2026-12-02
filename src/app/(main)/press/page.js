@@ -6,12 +6,22 @@ import { ArrowUpRight } from "lucide-react";
 import team from "../../../../public/images/press.jpg";
 import hospital from "../../../../public/icons/hospital-1.png";
 
-const featured = {
-    title: "India’s Growth Story: 10 Founders, Innovators, and Business Leaders to Follow",
-    description:
-        "hese 10 founders, innovators, and business leaders are some of the many people who are driving the wheels of India's growth. This feature showcases ten outstanding individuals whose inspiring leadership continues to drive the growth of our nation.",
-    image: team,
-};
+const featured = [
+    {
+        title: "10 Doctors and Healthcare Experts Redefining the Future of Healthcare",
+        description:
+            "Meet 10 doctors and healthcare experts transforming healthcare through innovation, expertise and compassionate care.The healthcare industry is one of the most demanding professions which requires constant effort to save lives and provide optimal care. Meet 10 Top Doctors & Healthcare Experts transforming healthcare with innovation, compassion, and groundbreaking approaches, shaping the future of healthcare in India and beyond",
+        image: 'https://images.mid-day.com/images/images/2026/nov/lks14_d.jpg',
+        link: "https://www.mid-day.com/buzz/article/10-doctors-and-healthcare-experts-redefining-the-future-of-healthcare-11565",
+    },
+    {
+        title: "India’s Growth Story: 10 Founders Innovators, and Business Leaders to Follow",
+        description:
+            "These 10 founders innovators, and business leaders are some of the many people who are driving the wheels of India's growth. This feature showcases ten outstanding individuals whose inspiring leadership continues to drive the growth of our nation.",
+        image: team,
+        link: "https://www.dnaindia.com/insights/report-india-s-growth-story-10-founders-innovators-and-business-leaders-to-follow-3218472",
+    }
+];
 
 const articles = [
     {
@@ -77,42 +87,47 @@ export default function NewsroomPage() {
                 </div>
 
                 {/* FEATURED SECTION */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-12 items-center mb-16 md:mb-32 bg-white rounded-2xl md:rounded-3xl shadow-lg overflow-hidden">
-                    <div className="lg:col-span-7">
-                        <div className="relative h-64 sm:h-80 md:h-105 lg:h-140 overflow-hidden">
-                            <Image
-                                src={featured.image}
-                                alt={featured.title}
-                                fill
-                                className="object-cover hover:scale-105 transition duration-700"
-                                sizes="(min-width: 1024px) 58vw, 100vw"
-                            />
-                            <div className="absolute inset-0 bg-black/10" />
+                {featured.map((item, index) => (
+                    <div
+                        key={index}
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-12 items-center mb-10 md:mb-16 last:mb-16 last:md:mb-32 bg-white rounded-2xl md:rounded-3xl shadow-lg overflow-hidden"
+                    >
+                        <div className="lg:col-span-7">
+                            <div className="relative h-64 sm:h-80 md:h-105 lg:h-140 min-w-0 overflow-hidden bg-slate-100">
+                                <Image
+                                    src={item.image}
+                                    alt={item.title}
+                                    fill
+                                    className={`${index === 0 ? "object-contain" : "object-cover"} transition duration-700`}
+                                    sizes="(min-width: 1024px) 58vw, 100vw"
+                                />
+                                <div className="absolute inset-0 bg-black/10" />
+                            </div>
+                        </div>
+
+                        <div className="lg:col-span-5 p-6 sm:p-8 md:p-10 lg:p-14">
+                            <p className="uppercase text-xs md:text-sm font-extrabold tracking-[0.35em] text-coral mb-3 md:mb-5">
+                                Featured Story
+                            </p>
+
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight mb-4 md:mb-6">
+                                {item.title}
+                            </h2>
+
+                            <p className="font-opensans text-base md:text-lg text-navylight mb-6 md:mb-8 leading-relaxed">
+                                {item.description}
+                            </p>
+
+                            <Link
+                                href={item.link}
+                                target="_blank"
+                                className="inline-flex items-center gap-3 bg-navy text-white px-5 md:px-6 py-2.5 md:py-3 rounded-full font-semibold hover:bg-coral transition text-sm md:text-base"
+                            >
+                                Read Article <ArrowUpRight size={18} />
+                            </Link>
                         </div>
                     </div>
-
-                    <div className="lg:col-span-5 p-6 sm:p-8 md:p-10 lg:p-14">
-                        <p className="uppercase text-xs md:text-sm font-extrabold tracking-[0.35em] text-coral mb-3 md:mb-5">
-                            Featured Story
-                        </p>
-
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight mb-4 md:mb-6">
-                            {featured.title}
-                        </h2>
-
-                        <p className="font-opensans text-base md:text-lg text-navylight mb-6 md:mb-8 leading-relaxed">
-                            {featured.description}
-                        </p>
-
-                        <Link
-                            href="https://www.dnaindia.com/insights/report-india-s-growth-story-10-founders-innovators-and-business-leaders-to-follow-3218472"
-                            target="_blank"
-                            className="inline-flex items-center gap-3 bg-navy text-white px-5 md:px-6 py-2.5 md:py-3 rounded-full font-semibold hover:bg-coral transition text-sm md:text-base"
-                        >
-                            Read Article <ArrowUpRight size={18} />
-                        </Link>
-                    </div>
-                </div>
+                ))}
 
                 {/* ARTICLE GRID */}
                 {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
